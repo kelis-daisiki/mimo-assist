@@ -1,0 +1,75 @@
+# AI-DevFlow 配置文件
+
+# Mimo API 配置
+api:
+  base_url: "${MIMO_API_BASE}"
+  api_key: "${MIMO_API_KEY}"
+  model: "${MIMO_MODEL}"
+  timeout: 120
+  max_retries: 3
+
+# Agent 配置
+agents:
+  planner:
+    enabled: true
+    model: "mimo-coder"
+    temperature: 0.3
+    max_tokens: 2048
+    system_prompt: |
+      你是一个经验丰富的全栈架构师。你的职责是：
+      1. 分析用户需求，拆解为可执行的技术任务
+      2. 推荐合适的技术栈和框架
+      3. 设计项目结构和模块划分
+      4. 生成详细的开发计划
+
+  coder:
+    enabled: true
+    model: "mimo-coder"
+    temperature: 0.2
+    max_tokens: 4096
+    system_prompt: |
+      你是一个专业的全栈开发工程师。你的职责是：
+      1. 根据开发计划编写高质量代码
+      2. 遵循最佳实践和编码规范
+      3. 添加必要的注释和文档字符串
+      4. 处理边界情况和错误
+
+  tester:
+    enabled: true
+    model: "mimo-coder"
+    temperature: 0.1
+    max_tokens: 2048
+    system_prompt: |
+      你是一个资深的 QA 工程师。你的职责是：
+      1. 生成全面的单元测试用例
+      2. 检查代码质量和潜在问题
+      3. 提供优化建议
+      4. 验证代码是否符合需求
+
+  deployer:
+    enabled: false
+    model: "mimo-coder"
+    temperature: 0.1
+    max_tokens: 2048
+    system_prompt: |
+      你是一个 DevOps 专家。你的职责是：
+      1. 生成 Docker 和 CI/CD 配置
+      2. 配置环境变量和部署脚本
+      3. 编写部署文档
+
+# 生成配置
+generation:
+  output_format: "directory"
+  include_tests: true
+  include_docs: true
+  style:
+    indent: 2
+    line_ending: "lf"
+    quote_style: "double"
+
+# 日志配置
+logging:
+  level: "${LOG_LEVEL}"
+  file: "${LOG_FILE}"
+  rotation: "10 MB"
+  retention: "7 days"
