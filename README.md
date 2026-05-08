@@ -76,7 +76,7 @@ AI-DevFlow 是一个个人全栈开发 AI 助手，通过 Mimo API 实现智能�
 
 ```bash
 # 克隆项目
-git clone https://github.com/your-username/ai-devflow.git
+git clone https://github.com/kelis-daisiki/mimo-assist.git
 cd ai-devflow
 
 # 安装依赖
